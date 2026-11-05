@@ -23,24 +23,52 @@ bool BST::insert(int value)
 
 TreeNode* BST::insertInto(TreeNode* node, int value, bool& inserted)
 {
-    // TODO: empty spot -> makeNode; smaller -> left; larger -> right
+    if (node == nullptr) {
+        inserted = true;
+        return makeNode(value);
+    }
+    if (value < node->data)
+        node->left = insertInto(node->left, value, inserted);
+    else if (value > node->data)
+        node->right = insertInto(node->right, value, inserted);
     return node;
 }
 
 // ============================ Q5 ============================
 bool BST::find(int value) const
 {
-    return false;                   // TODO: walk down, one side only
+    TreeNode* cur = root;
+    while (cur != nullptr) {
+        if (value == cur->data)
+            return true;
+        if (value < cur->data)
+            cur = cur->left;
+        else
+            cur = cur->right;
+    }
+    return false;
 }
 
 bool BST::findMin(int& value) const
 {
-    return false;                   // TODO: leftmost node
+    if (root == nullptr)
+        return false;
+    TreeNode* cur = root;
+    while (cur->left != nullptr)
+        cur = cur->left;
+    value = cur->data;
+    return true;
 }
 
 bool BST::findMax(int& value) const
 {
-    return false;                   // TODO: rightmost node
+    if (root == nullptr)
+        return false;
+    TreeNode* cur = root;
+    while (cur->right != nullptr)
+        cur = cur->right;
+    value = cur->data;
+    return true;
 }
 
 // ============================ Q7 ============================
@@ -53,7 +81,27 @@ bool BST::remove(int value)
 
 TreeNode* BST::removeFrom(TreeNode* node, int value, bool& removed)
 {
-    // TODO: find the node; leaf / one child / two children (successor)
+    if (node == nullptr)
+        return nullptr;
+    if (value < node->data) {
+        node->left = removeFrom(node->left, value, removed);
+    }
+    else if (value > node->data) {
+        node->right = removeFrom(node->right, value, removed);
+    }
+    else if (node->left != nullptr && node->right != nullptr) {
+        TreeNode* succ = node->right;
+        while (succ->left != nullptr)
+            succ = succ->left;
+        node->data = succ->data;
+        node->right = removeFrom(node->right, succ->data, removed);
+    }
+    else {
+        TreeNode* child = (node->left != nullptr) ? node->left : node->right;
+        delete node;
+        removed = true;
+        return child;
+    }
     return node;
 }
 
