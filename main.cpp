@@ -11,6 +11,7 @@ cout << " 3. Week 3 - Linked lists" << endl;
 cout << " 4. Week 4 - Stacks and queues" << endl;
 cout << " 5. Week 5 - Recursion" << endl;
 cout << " 6. Week 6 - Trees and BSTs" << endl;
+cout << " 7. Week 7 - Heaps and priority queues" << endl;
 cout << " 0. Exit" << endl;
 cout << "Your choice: ";
 cin >> choice;
@@ -20,6 +21,7 @@ case 3: runWeek03(); break;
 case 4: runWeek04(); break;
 case 5: runWeek05(); break;
 case 6: runWeek06(); break;
+case 7:  runWeek07(); break;
 case 0: cout << "Bye!" << endl; break;
 default: cout << "Invalid choice!" << endl;
 }
