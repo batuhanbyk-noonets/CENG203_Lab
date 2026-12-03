@@ -13,23 +13,38 @@ HashTableChaining::HashTableChaining(int tableSize)
 // ============================ Q2 ============================
 bool HashTableChaining::insert(int key)
 {
-    return false;                   // TODO: search first, then
-}                                   //       push_back on its chain
+    if (key < 0 || search(key))
+        return false;
+    table[hashFunction(key, size())].push_back(key);
+    count++;
+    return true;
+}
 
 bool HashTableChaining::search(int key) const
 {
-    return false;                   // TODO: walk ONE chain
+    for (int k : table[hashFunction(key, size())])
+        if (k == key)
+            return true;
+    return false;
 }
 
 int HashTableChaining::longestChain() const
 {
-    return 0;                       // TODO: the largest chain size()
+    int longest = 0;
+    for (const list<int>& chain : table)
+        if ((int)chain.size() > longest)
+            longest = (int)chain.size();
+    return longest;
 }
 
 // ============================ Q7 ============================
 bool HashTableChaining::remove(int key)
 {
-    return false;                   // TODO: list::remove, count--
+    if (!search(key))
+        return false;
+    table[hashFunction(key, size())].remove(key);
+    count--;
+    return true;
 }
 
 // ============================ given ============================

@@ -9,7 +9,7 @@ using namespace std;
 
 // Q6 is a prediction question: its block stays switched off until
 // your predictions are written down. Then change false to true.
-const bool SHOW_Q6 = false;
+const bool SHOW_Q6 = true;
 
 // Q1: prints the keys and how they spread over tableSize slots
 void w8Buckets(const vector<int>& keys, int tableSize)

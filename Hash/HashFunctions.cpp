@@ -6,13 +6,14 @@ using namespace std;
 // ============================ Q1 ============================
 int hashFunction(int key, int tableSize)
 {
-    return 0;                       // TODO: the remainder of the key
+    return key % tableSize;
 }
 
 vector<int> bucketCounts(const vector<int>& keys, int tableSize)
 {
     vector<int> counts(tableSize, 0);       // tableSize zeros
-    // TODO: for every key add 1 to counts[its slot]
+    for (int key : keys)
+        counts[hashFunction(key, tableSize)]++;
     return counts;
 }
 
