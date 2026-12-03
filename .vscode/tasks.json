@@ -16,6 +16,7 @@
                 "${workspaceFolder}\\Recursion\\*.cpp",
                 "${workspaceFolder}\\Tree\\*.cpp",
                 "${workspaceFolder}\\Heap\\*.cpp",
+                "${workspaceFolder}\\Hash\\*.cpp",
                 "-o",
                 "${workspaceFolder}\\main.exe"
             ],
